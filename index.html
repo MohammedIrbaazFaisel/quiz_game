@@ -404,7 +404,7 @@
         .stats-bar .stat-item .stat-value.green { color: var(--emerald-light); }
         .stats-bar .stat-icon { font-size: 1rem; opacity: 0.7; }
 
-        /* ===== VISIT SHOP BUTTON ===== */
+        /* ===== VISIT SHOP BUTTON (now only inside completed state) ===== */
         .shop-btn-wrap {
             margin-top: 16px;
             display: flex;
@@ -622,6 +622,12 @@
                 <div class="final-label">Your Score Today</div>
                 <div class="final-score" id="finalScore">0 / 5</div>
                 <!-- Total Points line removed -->
+                <!-- SHOP BUTTON NOW ONLY ON THE RESULTS PAGE -->
+                <div class="shop-btn-wrap">
+                    <a href="https://islamicshop.in/" target="_blank" class="shop-btn">
+                        <span class="shop-icon">🛍️</span> Visit IslamicShop.in
+                    </a>
+                </div>
             </div>
 
             <div class="stats-bar" id="statsBar">
@@ -637,11 +643,7 @@
                 </div>
             </div>
 
-            <div class="shop-btn-wrap">
-                <a href="https://islamicshop.in/" target="_blank" class="shop-btn">
-                    <span class="shop-icon">🛍️</span> Visit IslamicShop.in
-                </a>
-            </div>
+            <!-- BUTTON REMOVED FROM HERE (no longer visible during questions) -->
         </div>
 
         <button class="reset-hidden" id="resetBtn" title="Reset progress (admin)">⏳ reset</button>
@@ -923,7 +925,6 @@
                 completedState.classList.add('show');
                 const correct = getTotalCorrectToday(state, dayIndex);
                 finalScore.textContent = correct + ' / ' + QUESTIONS_PER_DAY;
-                // totalPointsDisplay is removed – no longer referenced
                 if (correct === QUESTIONS_PER_DAY && !confettiActive) launchConfetti();
                 correctToday.textContent = correct;
                 streakDisplay.textContent = state.streak || 0;
@@ -1189,7 +1190,7 @@
             }
         });
 
-        console.log('🕌 Islamic Quiz – 5 questions/day, Total Points removed everywhere.');
+        console.log('🕌 Islamic Quiz – 5 questions/day, Total Points removed, Visit Shop button only on result page.');
     </script>
 </body>
 </html>
